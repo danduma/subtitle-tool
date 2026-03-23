@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 import tempfile
 from functools import reduce
 
@@ -221,8 +222,8 @@ def equalize_subtitles(
     ):
         subtitles.save(tmp_src.name)
         srt_equalizer.equalize_srt_file(
-            tmp_src.name,
-            tmp_dst.name,
+            os.path.realpath(tmp_src.name),
+            os.path.realpath(tmp_dst.name),
             target_chars=line_length,
             method=method,
         )
